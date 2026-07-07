@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuana Renda | Kişisel Portfolyo & Çalışma Hayatı</title>
+    <style>
+        /* Modern Karanlık Tema / Minimalist Stil */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --success-color: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Navigasyon / Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Bölümü */
+        .hero {
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hero .bio {
+            color: var(--text-muted);
+            max-width: 750px;
+            font-size: 1.05rem;
+        }
+
+        /* Ortak Bölüm Yapısı */
+        section {
+            margin-bottom: 60px;
+        }
+
+        section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+            color: #f8fafc;
+        }
+
+        /* Kart Yapıları */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .app-gallery {
+                grid-template-columns: 1fr !important;
+            }
+            .hero h1 { font-size: 2.2rem; }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 5px;
+            color: #f8fafc;
+        }
+
+        .sub-title {
+            color: var(--accent-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            margin-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Etiketler */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: #0f172a;
+            color: var(--accent-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--success-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            margin-left: 10px;
+        }
+
+        /* Uygulama Ekran Görüntüleri Galerisi */
+        .app-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .app-img-wrapper {
+            background-color: #0f172a;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: border-color 0.3s;
+        }
+
+        .app-img-wrapper:hover {
+            border-color: var(--accent-color);
+        }
+
+        .app-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Fotoğraf İnceleme Butonları İçin Basit Modal Sistemi (CSS ile) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal:target {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            max-width: 500px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            overflow: hidden;
+            position: relative;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; right: 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .close-btn:hover { color: #fff; }
+
+        .btn-inline {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: all 0.3s;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .btn-inline:hover {
+            background-color: var(--accent-color);
+            color: #0f172a;
+        }
+
+        /* Sertifikalar Listesi */
+        .cert-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .cert-item {
+            background: linear-gradient(90deg, #1e293b 0%, #131c2e 100%);
+            border: 1px solid #334155;
+            padding: 15px 20px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cert-info h4 { color: #f8fafc; font-size: 1.05rem; margin-bottom: 2px; }
+        .cert-info p { color: var(--text-muted); font-size: 0.85rem; }
+        .cert-status {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* Yetenekler */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 12px; }
+        .skill-badge {
+            background-color: var(--card-bg);
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .skill-badge:hover { background-color: var(--accent-color); color: #0f172a; font-weight: 500; }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover { background-color: var(--accent-hover); }
+
+        footer { text-align: center; padding: 40px 0; border-top: 1px solid #334155; color: var(--text-muted); font-size: 0.9rem; }
+        footer a { color: var(--accent-color); text-decoration: none; margin: 0 10px; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Üst Menü -->
+        <header>
+            <a href="#" class="logo">THR.dev</a>
+            <nav>
+                <a href="#experience">Çalışma Hayatı</a>
+                <a href="#projects">Projeler</a>
+                <a href="#skills">Yetenekler</a>
+                <a href="#contact">İletişim</a>
+            </nav>
+        </header>
+
+        <!-- Giriş Paneli (Hero) -->
+        <section class="hero">
+            <h1>Tuana Renda</h1>
+            <p>IoT & Gömülü Sistemler Geliştiricisi | Mobil Uygulama Uzmanı</p>
+            <div class="bio">
+                Haliç Üniversitesi Bilgisayar Teknolojisi bölümü öğrencisiyim. Satış ve pazarlama alanındaki güçlü kurumsal iletişim yeteneğimi, organizasyon becerilerimi ve yazılım bilgimi birleştirerek teknoloji projelerine çok yönlü katkı sunuyorum. Donanım mimarileri kurmaktan, Flutter ile işlevsel mobil arayüzler kodlamaktan ve uçtan uca IoT ekosistemleri inşa etmekten heyecan duyuyorum.
+            </div>
+            <a href="cv.pdf" class="btn" download>CV'mi İndir (PDF)</a>
+        </section>
+
+        <!-- ÇALIŞMA HAYATI BÖLÜMÜ -->
+        <section id="experience">
+            <h2>Çalışma Hayatı & Deneyimler</h2>
+            <div class="grid-2">
+                
+                <!-- Haliç Üniversitesi Butonu / Kartı -->
+                <div class="card">
+                    <h3>Haliç Üniversitesi Bünyesindeki Rolleri</h3>
+                    <div class="sub-title">Kurumsal İletişim, Enstitü Destek & Tanıtım</div>
+                    <div class="date-badge">Haziran 2025 - Ocak 2026[cite: 7]</div>
+                    <p>Üniversite bünyesinde kurumsal kimliğin temsili, idari organizasyonlar ve tanıtım süreçlerinde aktif görevler üstlendim[cite: 7]:</p>
+                    <ul>
+                        <li><b>Destek Öğrenci (Lisansüstü Eğitim Enstitüsü):</b> Haftalık 15 saat idari süreçler, resmi yazışmalar, arşivleme ve enstitü içi koordinasyon takibi[cite: 7].</li>
+                        <li><b>Tercih ve Tanıtım Günleri Görevlisi:</b> Tercih döneminde aday öğrencilerin bilgilendirilmesi ve yönlendirilmesi[cite: 7].</li>
+                        <li><b>Medya & Canlı Yayın Temsili:</b> Canlı yayın tanıtım kuşağında Meslek Yüksekokulu Müdür Yardımcısı Öğr. Gör. Ahmet Önder ile birlikte bölümü temsilen canlı yayına katılarak aday öğrencilere destek sağladım[cite: 7].</li>
+                    </ul>
+                    <!-- Fotoğrafları Açan Butonlar -->
+                    <a href="#imgModal1" class="btn-inline"> Canlı Yayın Görseli</a>
+                    <a href="#imgModal2" class="btn-inline"> Tanıtım Ekibi Görseli</a>
+                </div>
+
+                <!-- BE AERO Havacılık -->
+                <div class="card">
+                    <h3>Stajyer / Teknik Ekip</h3>
+                    <div class="sub-title">BE AERO Havacılık A.Ş.</div>
+                    <div class="date-badge">Nisan 2026 - Güncel</div>
+                    <p>Havacılık standartlarında kurumsal işleyiş, teknik süreç dökümantasyon takipleri ve havayolu operasyon sahası entegrasyon süreçlerinin deneyimlenmesi.</p>
+                </div>
+
+                <!-- Badi Etkinlik -->
+                <div class="card">
+                    <h3>Öğrenci Kulüpleri Direktörü (Bursiyer)</h3>
+                    <div class="sub-title">Badi Etkinlik</div>
+                    <div class="date-badge">Ekim 2024 - Ocak 2026[cite: 7]</div>
+                    <p>Türkiye genelindeki üniversite toplulukları ve öğrenci kulüpleri ile sıcak kurumsal iletişim ağları kurarak büyük ölçekli etkinlik koordinasyonlarını, sponsorluk çalışmalarını ve tanıtım süreçlerini yönettim[cite: 7].</p>
+                </div>
+
+                <!-- YTÜ Teknopark -->
+                <div class="card">
+                    <h3>Stajyer Geliştirici</h3>
+                    <div class="sub-title">YTÜ Teknopark / Hamurlabs</div>
+                    <div class="date-badge">Haziran 2023 - Ağuston 2023[cite: 7]</div>
+                    <p>HTML ve CSS teknolojilerini kullanarak gerçek projelerde responsive (mobil uyumlu) web arayüz tasarımlarının yapılması, mevcut kod yapılarının iyileştirilmesi, test ve hata ayıklama süreçlerinin yürütülmesi[cite: 7].</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SERTİFİKALAR VE YETKİLER BÖLÜMÜ -->
+        <section id="certificates">
+            <h2>Sertifikalar ve Özel İzinler</h2>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <div class="cert-info">
+                        <h4>Sivil Havacılık Güvenlik Bilinci Sertifikası</h4>
+                        <p>Devlet Hava Yolları / Sivil Havacılık Otoritesi Mevzuat Standartlarında Alınmıştır.</p>
+                    </div>
+                    <span class="cert-status">Devlet Hava Yolları Onaylı</span>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-info">
+                        <h4>Havalimanı Giriş Kartı Yetkisi (Apron Kartı)</h4>
+                        <p>Yüksek güvenlikli havalimanı ve operasyonel hava sahalarına resmi erişim yetkisi.</p>
+                    </div>
+                    <span class="cert-status">Aktif / Yetkili</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJELER BÖLÜMÜ -->
+        <section id="projects">
+            <h2>Öne Çıkan Projeler & Yazılım Çalışmaları</h2>
+            <div class="grid-2" style="grid-template-columns: 1fr;">
+                
+                <!-- Akıllı Bitki Takip Sistemi (Geniş Kart & Galeri) -->
+                <div class="card" style="border-left: 4px solid var(--success-color);">
+                    <h3>Akıllı Bitki Takip Sistemi <span class="status-badge">APK Sürümünde</span></h3>
+                    <p>Donanım mimarisi ve mobil uygulamayı uçtan uca birleştiren yenilikçi akıllı tarım projesi. ESP32 mikrodenetleyici tabanlı donanım sisteminde 3 pinli DHT11 sıcaklık/nem sensörü ve toprak nem sensörü verileri kalibre edilerek anlık olarak Firebase veri tabanına senkronize edilmektedir.</p>
+                    
+                    <p><b>Mobil Uygulama Durumu:</b> Projenin mobil takip arayüzü Dart dili ve Flutter framework ile cross-platform olarak sıfırdan kodlanmıştır. Uygulama şu an <b>aktif APK sürümünde olup geliştirme ve test süreci</b> dinamik olarak devam etmektedir. TURKPATENT başvuru süreci kapsamında sistem mimarisinin resmi <b>teknik tarifnamesi</b> yazım aşamasındadır.</p>
+                    
+                    <!-- Mobil Uygulama Görselleri Galerisi (6 Görsel) -->
+                    <h4 style="color:#f8fafc; font-size:1rem; margin-top:20px; margin-bottom:10px;">Mobil Uygulama Ekran Görüntüleri</h4>
+                    <div class="app-gallery">
+                        <div class="app-img-wrapper"><img src="https://i.hizliresim.com/mebjt2x.jpeg" alt="Uygulama Ekranı 1"></div>
+                        <div class="app-img-wrapper"><img src="https://i.hizliresim.com/6l56n0z.jpeg" alt="Uygulama Ekranı 2"></div>
+                        <div class="app-img-wrapper"><img src="https://i.hizliresim.com/lq229bd.jpeg" alt="Uygulama Ekranı 3"></div>
+                        <div class="app-img-wrapper"><img src="https://i.hizliresim.com/97z7ey3.jpeg" alt="Uygulama Ekranı 4"></div>
+                        <div class="app-img-wrapper"><img src="https://i.hizliresim.com/pf8xy7h.jpeg" alt="Uygulama Ekranı 5"></div>
+                        <div class="app-img-wrapper"><img src="https://i.hizliresim.com/f4sfwdx.jpeg" alt="Uygulama Ekranı 6"></div>
+                    </div>
+
+                    <div class="tags" style="margin-top:20px;">
+                        <span class="tag">ESP32</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Dart</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">APK Testing</span>
+                        <span class="tag">C++</span>
+                    </div>
+                </div>
+
+                <!-- Proje 2 / Vibesal -->
+                <div class="card">
+                    <h3>Vibesal</h3>
+                    <p>Kullanıcıların anlık duygu durumlarına ve modlarına göre dinamik olarak etkileşime geçebildikleri, modern arayüz bileşenlerine ve Firebase NoSQL veri tabanı entegrasyonuna sahip yenilikçi bir sosyal etkileşim mobil uygulaması[cite: 7].</p>
+                    <div class="tags">
+                        <span class="tag">Flutter framework</span>
+                        <span class="tag">Dart</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- YETENEKLER BÖLÜMÜ -->
+        <section id="skills">
+            <h2>Teknoloji ve Yetenekler</h2>
+            <div class="skills-container">
+                <div class="skill-badge">HTML5 & CSS3[cite: 7]</div>
+                <div class="skill-badge">Python[cite: 7]</div>
+                <div class="skill-badge">SQL & NoSQL[cite: 7]</div>
+                <div class="skill-badge">Java[cite: 7]</div>
+                <div class="skill-badge">C++[cite: 7]</div>
+                <div class="skill-badge">Dart[cite: 7]</div>
+                <div class="skill-badge">Flutter framework[cite: 7]</div>
+                <div class="skill-badge">ESP32 & Arduino</div>
+                <div class="skill-badge">Sensör Kalibrasyonu</div>
+                <div class="skill-badge">Firebase Entegrasyonu</div>
+                <div class="skill-badge">Git & GitHub</div>
+                <div class="skill-badge">Kurumsal İletişim & Satış[cite: 7]</div>
+                <div class="skill-badge">Canva & Photoshop</div>
+            </div>
+        </section>
+
+        <!-- İLETİŞİM / ALT KISIM -->
+        <footer id="contact">
+            <p style="margin-bottom: 15px;">İş birlikleri ve projeler için benimle iletişime geçebilirsiniz.</p>
+            <p>
+                <a href="mailto:tuanarenda@gmail.com">E-posta Gönder</a> | 
+                <a href="https://github.com/tuanarenda" target="_blank">GitHub</a> | 
+                <a href="https://linkedin.com/in/tuanarenda" target="_blank">LinkedIn</a>[cite: 7]
+            </p>
+            <p style="margin-top: 30px; font-size: 0.8rem; color: #475569;">&copy; 2026 Tuana Renda. Tüm Hakları Saklıdır.</p>
+        </footer>
+
+    </div>
+
+    <!-- FOTOĞRAFLAR İÇİN POPUP MODAL SİSTEMİ -->
+    
+    <!-- Canlı Yayın Modalı -->
+    <div id="imgModal1" class="modal">
+        <div class="modal-content">
+            <a href="#experience" class="close-btn">&times;</a>
+            <img src="https://i.hizliresim.com/dmzgc20.jpeg" alt="Haliç Üniversitesi Canlı Yayın">
+            <p><b>Haliç Üniversitesi Canlı Yayın:</b> Tercih ve tanıtım döneminde, Meslek Yüksekokulu Müdür Yardımcısı Öğr. Gör. Ahmet Önder ile birlikte katıldığım canlı yayın yayını[cite: 7]. Akademisyen hocamın soruları eşliğinde bölümümü anlattığım ve aday öğrencilere rehberlik ettiğim kurumsal iletişim çalışması[cite: 7].</p>
+        </div>
+    </div>
+
+    <!-- Tanıtım Dönemi Görevlileri Modalı -->
+    <div id="imgModal2" class="modal">
+        <div class="modal-content">
+            <a href="#experience" class="close-btn">&times;</a>
+            <img src="https://i.hizliresim.com/dwtz927.jpeg" alt="Haliç Üniversitesi Tanıtım Günleri">
+            <p><b>Tercih & Tanıtım Dönemi:</b> Tercih ve tanıtım günlerinde tam zamanlı olarak beraber omuz omuza çalıştığımız, aday öğrencileri karşılayıp üniversite kültürünü aktardığımız ekip arkadaşlarımla çekildiğimiz hoş bir anı[cite: 7].</p>
+        </div>
+    </div>
+
+</body>
+</html>
